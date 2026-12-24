@@ -3,6 +3,8 @@ WORKDIR /srv
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements*.txt ./
 RUN pip install --no-cache-dir -r requirements-dev.txt && useradd --create-home parter
+COPY auth-deps.txt ./
+RUN pip install --no-cache-dir -r auth-deps.txt
 COPY app/ app/
 COPY tests/ tests/
 USER parter

@@ -1,3 +1,5 @@
+from fastapi.responses import JSONResponse
+from app import auth, catalog
 from typing import Literal
 
 import psycopg
@@ -8,9 +10,9 @@ from pydantic import BaseModel
 from app import database
 
 app = FastAPIOffline(
-    title="Партер",
+    title="Билетный сервис",
     description="Сервис подбора и бронирования билетов на мероприятия.",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 
@@ -29,3 +31,25 @@ def health() -> Health:
     except psycopg.Error:
         pass
     raise HTTPException(status_code=503, detail="База данных недоступна")
+
+
+@app.exception_handler(psycopg.Error)
+async def pg_error(request, exc):
+    errors = {
+        "23505": (409, "Запись уже существует"),
+        "23503": (409, "Проверьте связанные записи и идентификаторы"),
+        "23514": (422, "Нарушено ограничение данных"),
+        "22003": (422, "Число вне допустимого диапазона"),
+        "PT422": (422, "Нарушено бизнес-правило"),
+        "PT409": (409, "Конфликт данных"),
+        "PT403": (403, "Недостаточно прав"),
+        "PT404": (404, "Запись не найдена"),
+    }
+    default = (503, "База данных недоступна") if isinstance(exc, psycopg.OperationalError) else (
+        500, "Ошибка базы данных")
+    status, detail = errors.get(exc.sqlstate, default)
+    return JSONResponse(status_code=status, content={"detail": detail})
+
+
+app.include_router(auth.router)
+app.include_router(catalog.router)

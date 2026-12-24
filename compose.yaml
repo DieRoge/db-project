@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
-      - "127.0.0.1:${PG_HOST_PORT:-5432}:5432"
+      - "127.0.0.1:${PG_HOST_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./db/bootstrap/00_app_role.sql:/docker-entrypoint-initdb.d/00_app_role.sql:ro
@@ -18,7 +18,9 @@ services:
       retries: 20
       start_period: 10s
   api:
+    image: ${COMPOSE_PROJECT_NAME}-api:latest
     build: .
+    pull_policy: build
     environment:
       DB_HOST: db
       DB_PORT: "5432"
@@ -35,5 +37,20 @@ services:
       interval: 5s
       timeout: 7s
       retries: 10
+  setup:
+    profiles: ["init"]
+    pull_policy: never
+    image: ${COMPOSE_PROJECT_NAME}-api:latest
+    command: ["python", "-m", "app.setup_demo"]
+    environment:
+      DB_HOST: db
+      DB_USER: parter_owner
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    volumes:
+      - ./db/migrations:/srv/db/migrations:ro
+    depends_on:
+      db:
+        condition: service_healthy
 volumes:
   pgdata:

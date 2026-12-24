@@ -1,5 +1,6 @@
 *
 !requirements*.txt
+!auth-deps.txt
 !app/
 !app/**
 !tests/
