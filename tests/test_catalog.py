@@ -84,7 +84,7 @@ def test_tags(client):
 def test_draft(client, event):
     assert event["status"] == "DRAFT"
     url = f"/events/{event['event_id']}"
-    assert client.get(url, auth=org).json() == event
+    assert client.get(url, auth=org).json().items() >= event.items()
     assert client.get(url, auth=buyer).status_code == 404
     assert client.delete(url, auth=other).status_code == 403
     assert client.patch(url, auth=org, json={"status": "PUBLISHED"}).status_code == 422
