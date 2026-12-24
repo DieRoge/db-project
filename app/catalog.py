@@ -127,21 +127,6 @@ def room(db, event_id, venue_id, qty=0, exclude=None):
         raise HTTPException(422, "Сумма квот превышает вместимость площадки")
 
 
-@router.get("/events", tags=["Мероприятия"])
-def list_events(db: DB, user: User, limit: Limit = 20, offset: Offset = 0):
-    return db.execute("""SELECT * FROM events WHERE organizer_id=%s
-                        OR status IN ('PUBLISHED','SOLD_OUT')
-                        ORDER BY start_time, event_id LIMIT %s OFFSET %s""",
-                      (user.organizer_id, limit, offset)).fetchall()
-
-
-@router.get("/events/{event_id}", tags=["Мероприятия"])
-def get_event(event_id: int, db: DB, user: User):
-    return one(db.execute("""SELECT * FROM events WHERE event_id=%s AND
-                           (organizer_id=%s OR status IN ('PUBLISHED','SOLD_OUT'))""",
-                          (event_id, user.organizer_id)))
-
-
 @router.post("/events", tags=["Мероприятия"], status_code=201)
 def create_event(data: Event, db: DB, owner: Owner):
     return add(db, "events", {**data.model_dump(), "organizer_id": owner})

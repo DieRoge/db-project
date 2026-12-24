@@ -1,5 +1,5 @@
 from fastapi.responses import JSONResponse
-from app import auth, catalog
+from app import auth, catalog, publication
 from typing import Literal
 
 import psycopg
@@ -12,7 +12,7 @@ from app import database
 app = FastAPIOffline(
     title="Билетный сервис",
     description="Сервис подбора и бронирования билетов на мероприятия.",
-    version="0.2.0",
+    version="0.3.0",
 )
 
 
@@ -53,3 +53,4 @@ async def pg_error(request, exc):
 
 app.include_router(auth.router)
 app.include_router(catalog.router)
+app.include_router(publication.router)

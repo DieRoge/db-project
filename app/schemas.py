@@ -69,3 +69,32 @@ class TariffPatch(Patch):
     tariff_name: ShortName | None = None
     ticket_price: Price | None = None
     ticket_quota: Positive | None = None
+
+
+class TagSelection(Input):
+    tag_ids: list[Positive] = Field(max_length=100)
+
+    @model_validator(mode="after")
+    def unique_tags(self):
+        if len(set(self.tag_ids)) != len(self.tag_ids):
+            raise ValueError("Повторяющийся тег")
+        return self
+
+
+class NewTariff(Input):
+    tariff_name: ShortName
+    ticket_price: Price
+    ticket_quota: Positive
+
+
+class Publication(Input):
+    tag_ids: list[Positive] | None = Field(
+        default=None, max_length=100, description="Пропустить, чтобы сохранить теги. [] снимает все теги.")
+    tariffs: list[NewTariff] = Field(
+        default_factory=list, max_length=100, description="Только новые тарифы. Ранее созданные остаются.")
+
+    @model_validator(mode="after")
+    def unique_tags(self):
+        if self.tag_ids is not None and len(set(self.tag_ids)) != len(self.tag_ids):
+            raise ValueError("Повторяющийся тег")
+        return self
