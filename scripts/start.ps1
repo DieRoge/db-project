@@ -13,7 +13,7 @@ function New-ParterLocalPassword {
     } finally { $rng.Dispose() }
 }
 if (-not (Test-Path .env)) {
-    @("POSTGRES_PASSWORD=$(New-ParterLocalPassword)", "DB_PASSWORD=$(New-ParterLocalPassword)", 'API_PORT=8000', 'PG_HOST_PORT=5433') | Set-Content -Encoding ascii .env
+    @("POSTGRES_PASSWORD=$(New-ParterLocalPassword)", "DB_PASSWORD=$(New-ParterLocalPassword)", 'API_PORT=8000', 'PG_HOST_PORT=5434') | Set-Content -Encoding ascii .env
 }
 $demoLine = Get-Content .env | Where-Object { $_ -match '^DEMO_PASSWORD=' } | Select-Object -Last 1
 if (-not $demoLine) {

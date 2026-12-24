@@ -28,6 +28,8 @@ def setup():
             db.execute(ddl)
             db.autocommit = False
         db.execute("SELECT unit_price FROM tickets LIMIT 0")
+        if db.execute("SELECT to_regprocedure('public.api_publish_event_v1(integer,integer)')").fetchone()[0] is None:
+            db.execute(Path("db/migration/api_publish_v1.sql").read_text(encoding="utf-8-sig"))
         for i in (1, 2):
             for role in ("org", "buyer"):
                 email = f"{role}{i}@demo.test"
