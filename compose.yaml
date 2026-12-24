@@ -48,7 +48,7 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
     volumes:
-      - ./db/migrations:/srv/db/migrations:ro
+      - ./db/migration:/srv/db/migration:ro
     depends_on:
       db:
         condition: service_healthy

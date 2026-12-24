@@ -21,7 +21,7 @@ def setup():
         if existing and len(existing) != len(TABLES):
             raise SystemExit("Incomplete schema. No changes made. Check migrations.")
         if not existing:
-            ddl = Path("db/migrations/01_schema.sql").read_text(encoding="utf-8-sig")
+            ddl = Path("db/migration/01_schema.sql").read_text(encoding="utf-8-sig")
             # The supplied DDL has its own BEGIN/COMMIT.
             db.commit()
             db.autocommit = True
