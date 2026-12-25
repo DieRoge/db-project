@@ -1,14 +1,11 @@
 """One-off local initialization as owner. Never imported by the HTTP server."""
 import os
-from pathlib import Path
+from app.migrations import install
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 
 from app.database import connect
-
-TABLES = "users customers organizers venues events tags event_tags tariffs orders tickets".split()
-
 
 def setup():
     password = os.environ.get("DEMO_PASSWORD")
@@ -16,20 +13,7 @@ def setup():
         raise SystemExit("Set DEMO_PASSWORD in .env or run scripts/start.ps1")
     hasher = PasswordHasher()
     with connect() as db:
-        existing = db.execute("""SELECT table_name FROM information_schema.tables
-          WHERE table_schema='public' AND table_name=ANY(%s)""", (TABLES,)).fetchall()
-        if existing and len(existing) != len(TABLES):
-            raise SystemExit("Incomplete schema. No changes made. Check migrations.")
-        if not existing:
-            ddl = Path("db/migration/01_schema.sql").read_text(encoding="utf-8-sig")
-            # The supplied DDL has its own BEGIN/COMMIT.
-            db.commit()
-            db.autocommit = True
-            db.execute(ddl)
-            db.autocommit = False
-        db.execute("SELECT unit_price FROM tickets LIMIT 0")
-        if db.execute("SELECT to_regprocedure('public.api_publish_event_v1(integer,integer)')").fetchone()[0] is None:
-            db.execute(Path("db/migration/api_publish_v1.sql").read_text(encoding="utf-8-sig"))
+        install(db)
         for i in (1, 2):
             for role in ("org", "buyer"):
                 email = f"{role}{i}@demo.test"
