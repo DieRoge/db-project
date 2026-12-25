@@ -11,4 +11,4 @@ LANGUAGE sql STABLE SECURITY INVOKER AS $$
     HAVING 100.0*sum(v.sold_count) >= p_min*sum(v.ticket_quota)
 $$;
 REVOKE ALL ON FUNCTION public.report_occupancy(integer,numeric) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.report_occupancy(integer,numeric) TO parter_app;
+GRANT EXECUTE ON FUNCTION public.report_occupancy(integer,numeric) TO mura_app;

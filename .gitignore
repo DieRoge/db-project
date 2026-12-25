@@ -10,3 +10,7 @@ __pycache__/
 .vscode/
 pgdata/
 *.log
+
+.mypy_cache/
+*.dump
+backups/

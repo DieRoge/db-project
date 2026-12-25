@@ -1,0 +1,173 @@
+{
+  "query": "INSERT INTO orders(customer_id,order_total,created_at,expires_at)\n                  SELECT 1,500,now(),now()+interval '15 minutes' FROM generate_series(1,1000)",
+  "before": {
+    "Plan": {
+      "Node Type": "ModifyTable",
+      "Operation": "Insert",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "orders",
+      "Alias": "orders",
+      "Startup Cost": 0.0,
+      "Total Cost": 20.0,
+      "Plan Rows": 0,
+      "Plan Width": 0,
+      "Actual Startup Time": 2.528,
+      "Actual Total Time": 2.529,
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 4021,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 12,
+      "Shared Written Blocks": 24,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Function Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Function Name": "generate_series",
+          "Alias": "generate_series",
+          "Startup Cost": 0.0,
+          "Total Cost": 20.0,
+          "Plan Rows": 1000,
+          "Plan Width": 72,
+          "Actual Startup Time": 0.036,
+          "Actual Total Time": 0.297,
+          "Actual Rows": 1000,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 1000,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.049,
+    "Triggers": [
+      {
+        "Trigger Name": "RI_ConstraintTrigger_c_16528",
+        "Constraint Name": "fk_orders_customer",
+        "Relation": "orders",
+        "Time": 4.503,
+        "Calls": 1000
+      },
+      {
+        "Trigger Name": "audit_orders",
+        "Relation": "orders",
+        "Time": 19.903,
+        "Calls": 1000
+      }
+    ],
+    "Execution Time": 27.078
+  },
+  "after": {
+    "Plan": {
+      "Node Type": "ModifyTable",
+      "Operation": "Insert",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Relation Name": "orders",
+      "Alias": "orders",
+      "Startup Cost": 0.0,
+      "Total Cost": 20.0,
+      "Plan Rows": 0,
+      "Plan Width": 0,
+      "Actual Startup Time": 6.023,
+      "Actual Total Time": 6.023,
+      "Actual Rows": 0,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 9026,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 16,
+      "Shared Written Blocks": 16,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Function Scan",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Function Name": "generate_series",
+          "Alias": "generate_series",
+          "Startup Cost": 0.0,
+          "Total Cost": 20.0,
+          "Plan Rows": 1000,
+          "Plan Width": 72,
+          "Actual Startup Time": 0.062,
+          "Actual Total Time": 0.584,
+          "Actual Rows": 1000,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 1000,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 0,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.024,
+    "Triggers": [
+      {
+        "Trigger Name": "RI_ConstraintTrigger_c_16528",
+        "Constraint Name": "fk_orders_customer",
+        "Relation": "orders",
+        "Time": 7.695,
+        "Calls": 1000
+      },
+      {
+        "Trigger Name": "audit_orders",
+        "Relation": "orders",
+        "Time": 26.486,
+        "Calls": 1000
+      }
+    ],
+    "Execution Time": 40.368
+  }
+}

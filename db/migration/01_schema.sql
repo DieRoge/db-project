@@ -112,19 +112,19 @@ CREATE TABLE tickets (
 
 
 GRANT SELECT ON users, customers, organizers, venues, events, tags, event_tags,
-                tariffs, orders, tickets TO parter_app;
+                tariffs, orders, tickets TO mura_app;
 
 GRANT INSERT (venue_name, address, capacity),
-      UPDATE (venue_name, address, capacity), DELETE ON venues TO parter_app;
-GRANT INSERT (tag_name), UPDATE (tag_name), DELETE ON tags TO parter_app;
+      UPDATE (venue_name, address, capacity), DELETE ON venues TO mura_app;
+GRANT INSERT (tag_name), UPDATE (tag_name), DELETE ON tags TO mura_app;
 GRANT INSERT (organizer_id, venue_id, event_name, description, start_time, age_restriction),
       UPDATE (venue_id, event_name, description, start_time, age_restriction),
-      DELETE ON events TO parter_app;
-GRANT INSERT (event_id, tag_id), DELETE ON event_tags TO parter_app;
+      DELETE ON events TO mura_app;
+GRANT INSERT (event_id, tag_id), DELETE ON event_tags TO mura_app;
 GRANT INSERT (event_id, tariff_name, ticket_price, ticket_quota),
-      UPDATE (tariff_name, ticket_price, ticket_quota), DELETE ON tariffs TO parter_app;
+      UPDATE (tariff_name, ticket_price, ticket_quota), DELETE ON tariffs TO mura_app;
 
 GRANT USAGE ON SEQUENCE venues_venue_id_seq, tags_tag_id_seq,
-                        events_event_id_seq, tariffs_tariff_id_seq TO parter_app;
+                        events_event_id_seq, tariffs_tariff_id_seq TO mura_app;
 
 COMMIT;

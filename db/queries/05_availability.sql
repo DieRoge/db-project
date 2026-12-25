@@ -18,4 +18,4 @@ LANGUAGE sql STABLE SECURITY INVOKER AS $$
     WHERE v.organizer_id=p_org
 $$;
 REVOKE ALL ON FUNCTION public.report_availability(integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.report_availability(integer) TO parter_app;
+GRANT EXECUTE ON FUNCTION public.report_availability(integer) TO mura_app;

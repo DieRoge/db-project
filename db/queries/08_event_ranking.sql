@@ -18,4 +18,4 @@ LANGUAGE sql STABLE SECURITY INVOKER AS $$
     FROM totals s
 $$;
 REVOKE ALL ON FUNCTION public.report_event_ranking(integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.report_event_ranking(integer) TO parter_app;
+GRANT EXECUTE ON FUNCTION public.report_event_ranking(integer) TO mura_app;

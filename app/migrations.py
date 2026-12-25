@@ -1,4 +1,4 @@
-"""Install the partner's transactional SQL files, including on an existing Task 4 volume."""
+"""Install the schema, booking logic, reports and optional performance indexes."""
 from pathlib import Path
 
 ROOT = Path("db/migration")
@@ -14,8 +14,8 @@ FUNCTIONS = [
 ]
 
 
-def install(db):
-    # Every numbered file includes BEGIN and COMMIT. Never wrap them in an outer transaction.
+def install(db, *, indexes=True):
+    # Files 01 to 04 includes BEGIN and COMMIT. Never wrap them in an outer transaction.
     db.autocommit = True
 
     def scalar(statement, *args):
@@ -50,7 +50,10 @@ def install(db):
         with db.transaction():
             for name in ("views/analytics", "queries/05_availability", "queries/06_occupancy",
                          "queries/07_daily_sales", "queries/08_event_ranking"):
-                db.execute((Path("sql") / (name + ".sql")).read_text(encoding="utf-8-sig"))
+                db.execute((Path("db") / (name + ".sql")).read_text(encoding="utf-8-sig"))
+        if indexes:
+            with db.transaction():
+                db.execute((ROOT / "05_indexes.sql").read_text(encoding="utf-8-sig"))
     finally:
         db.rollback()
         db.execute("SELECT pg_advisory_unlock(730056)")

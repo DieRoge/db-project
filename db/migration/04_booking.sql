@@ -192,9 +192,9 @@ $$;
 
 REVOKE EXECUTE ON FUNCTION public.change_booking(int,text,int), public.expire_orders(),
     public.reserve_order(int,int,int), public.settle_order(int,text), public.refund_order(int,int)
-FROM PUBLIC, parter_app;
+FROM PUBLIC, mura_app;
 
 GRANT EXECUTE ON FUNCTION public.reserve_order(int,int,int), public.settle_order(int,text),
-    public.refund_order(int,int) TO parter_app;
+    public.refund_order(int,int) TO mura_app;
 
 COMMIT;

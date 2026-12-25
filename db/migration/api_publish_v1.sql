@@ -1,4 +1,4 @@
--- Applied once by setup_demo after 01_schema.sql. Never replace a teammate's function.
+-- Apply after the numbered booking migrations.
 CREATE FUNCTION public.api_publish_event_v1(p_organizer_id integer, p_event_id integer)
 RETURNS void
 LANGUAGE plpgsql SECURITY DEFINER
@@ -28,4 +28,4 @@ BEGIN
 END;
 $$;
 REVOKE ALL ON FUNCTION public.api_publish_event_v1(integer,integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.api_publish_event_v1(integer,integer) TO parter_app;
+GRANT EXECUTE ON FUNCTION public.api_publish_event_v1(integer,integer) TO mura_app;

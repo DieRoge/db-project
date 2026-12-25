@@ -10,9 +10,9 @@ from pydantic import BaseModel
 from app import database
 
 app = FastAPIOffline(
-    title="Билетный сервис",
+    title="MuraTicket",
     description="Сервис подбора и бронирования билетов на мероприятия.",
-    version="0.9.0",
+    version="1.0.0",
 )
 
 

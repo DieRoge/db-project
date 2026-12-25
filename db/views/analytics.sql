@@ -23,4 +23,4 @@ WHERE order_status='PAID' AND ticket_status IN ('ACTIVE','USED')
 GROUP BY organizer_id, event_id, event_name, sale_day;
 CREATE UNIQUE INDEX IF NOT EXISTS ux_mv_sales_org_day_event
     ON public.mv_daily_sales(organizer_id, sale_day, event_id);
-GRANT SELECT ON public.v_tariff_availability, public.v_order_details, public.mv_daily_sales TO parter_app;
+GRANT SELECT ON public.v_tariff_availability, public.v_order_details, public.mv_daily_sales TO mura_app;

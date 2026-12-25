@@ -2,7 +2,7 @@ FROM python:3.12-slim
 WORKDIR /srv
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements*.txt ./
-RUN pip install --no-cache-dir -r requirements-dev.txt && useradd --create-home parter
+RUN pip install --no-cache-dir -r requirements-dev.txt && useradd --create-home mura
 COPY auth-deps.txt ./
 RUN pip install --no-cache-dir -r auth-deps.txt
 COPY csv-deps.txt ./
@@ -11,7 +11,7 @@ COPY scripts/*.py scripts/
 COPY samples/ samples/
 COPY app/ app/
 COPY tests/ tests/
-COPY sql/ sql/
-USER parter
+COPY db/ db/
+USER mura
 EXPOSE 8000
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

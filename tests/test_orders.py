@@ -23,7 +23,7 @@ pytestmark = pytest.mark.skipif(
 def admin():
     cfg = settings()
     with psycopg.connect(host=cfg.db_host, port=cfg.db_port, dbname=cfg.db_name,
-                         user="parter_owner", password=os.environ["TEST_OWNER_PASSWORD"],
+                         user="mura_owner", password=os.environ["TEST_OWNER_PASSWORD"],
                          autocommit=True) as db:
         yield db
 

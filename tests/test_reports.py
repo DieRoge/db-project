@@ -21,7 +21,7 @@ pytestmark = pytest.mark.skipif(
 def data():
     cfg = settings()
     with psycopg.connect(host=cfg.db_host, port=cfg.db_port, dbname=cfg.db_name,
-                         user="parter_owner", password=os.environ["TEST_OWNER_PASSWORD"],
+                         user="mura_owner", password=os.environ["TEST_OWNER_PASSWORD"],
                          autocommit=True) as db, TestClient(app) as api:
         email = "reports-"+uuid4().hex+"@demo.test"
         uid = db.execute("""INSERT INTO users(email,password_hash)

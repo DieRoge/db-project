@@ -25,4 +25,4 @@ LANGUAGE sql STABLE SECURITY INVOKER AS $$
     WINDOW w AS (PARTITION BY s.event_id ORDER BY s.sale_day ROWS UNBOUNDED PRECEDING)
 $$;
 REVOKE ALL ON FUNCTION public.report_daily_sales(integer,date,date,integer) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.report_daily_sales(integer,date,date,integer) TO parter_app;
+GRANT EXECUTE ON FUNCTION public.report_daily_sales(integer,date,date,integer) TO mura_app;

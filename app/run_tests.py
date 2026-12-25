@@ -13,7 +13,7 @@ def main():
     name = "test_" + uuid4().hex
     target = sql.Identifier(name)
     owner = dict(os.environ, DB_NAME=name)
-    app_env = dict(owner, DB_USER="parter_app", DB_PASSWORD=os.environ["TEST_APP_PASSWORD"],
+    app_env = dict(owner, DB_USER="mura_app", DB_PASSWORD=os.environ["TEST_APP_PASSWORD"],
                    TEST_OWNER_PASSWORD=os.environ["DB_PASSWORD"], TEST_DB_NAME=name)
     if not owner.get("DEMO_PASSWORD"):
         raise SystemExit("Set DEMO_PASSWORD before testing")

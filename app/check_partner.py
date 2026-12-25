@@ -11,7 +11,8 @@ from app.migrations import install
 
 
 def script(db, name):
-    cursor = db.execute(Path(name).read_text(encoding="utf-8-sig"))
+    path = Path(name) if Path(name).exists() else Path("db") / name
+    cursor = db.execute(path.read_text(encoding="utf-8-sig"))
     outputs = []
     while True:
         if cursor.description:
@@ -35,7 +36,7 @@ def verify(db):
     if summary[0][:2] != (600, 1200) or summary[0][3] != 656000:
         raise RuntimeError("Не совпали контрольные суммы demo.sql")
     db.execute("REFRESH MATERIALIZED VIEW public.mv_daily_sales")
-    db.execute("SET ROLE parter_app")
+    db.execute("SET ROLE mura_app")
     for oid, title in db.execute("SELECT organizer_id,company_name FROM organizers").fetchall():
         seats = db.execute("SELECT bool_and(counter_matches), sum(occupied) FROM report_availability(%s)",
                            (oid,)).fetchone()

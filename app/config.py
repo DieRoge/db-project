@@ -8,8 +8,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     db_host: str = "127.0.0.1"
     db_port: int = 5432
-    db_name: str = "parter"
-    db_user: str = "parter_app"
+    db_name: str = "mura"
+    db_user: str = "mura_app"
     db_password: SecretStr
 
 

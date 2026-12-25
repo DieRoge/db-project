@@ -4,7 +4,7 @@ docker compose version
 if ($LASTEXITCODE -ne 0) { throw 'Docker Compose v2 required' }
 docker info --format '{{.ServerVersion}}'
 if ($LASTEXITCODE -ne 0) { throw 'Start Docker Desktop (Linux containers)' }
-function New-ParterLocalPassword {
+function New-MuraLocalPassword {
     $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try {
         $bytes = New-Object byte[] 24
@@ -13,11 +13,11 @@ function New-ParterLocalPassword {
     } finally { $rng.Dispose() }
 }
 if (-not (Test-Path .env)) {
-    @("POSTGRES_PASSWORD=$(New-ParterLocalPassword)", "DB_PASSWORD=$(New-ParterLocalPassword)", 'API_PORT=8000', 'PG_HOST_PORT=5434') | Set-Content -Encoding ascii .env
+    @("POSTGRES_PASSWORD=$(New-MuraLocalPassword)", "DB_PASSWORD=$(New-MuraLocalPassword)", 'API_PORT=8000', 'PG_HOST_PORT=5434') | Set-Content -Encoding ascii .env
 }
 $demoLine = Get-Content .env | Where-Object { $_ -match '^DEMO_PASSWORD=' } | Select-Object -Last 1
 if (-not $demoLine) {
-    $demoLine = "DEMO_PASSWORD=$(New-ParterLocalPassword)"
+    $demoLine = "DEMO_PASSWORD=$(New-MuraLocalPassword)"
     Add-Content -Path .env -Value ("`r`n" + $demoLine) -Encoding ascii
 }
 if ($demoLine -eq 'DEMO_PASSWORD=') { throw 'Set a local DEMO_PASSWORD in .env' }

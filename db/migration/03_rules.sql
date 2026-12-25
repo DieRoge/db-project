@@ -242,9 +242,8 @@ AFTER INSERT OR UPDATE OR DELETE ON public.tickets
 FOR EACH ROW EXECUTE FUNCTION public.write_audit('ticket_id');
 
 
-GRANT UPDATE (status) ON public.events TO parter_app;
 REVOKE ALL ON FUNCTION public.check_capacity(int, int) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.check_capacity(int, int) TO parter_app;
-REVOKE ALL ON public.audit_log FROM PUBLIC, parter_app;
+GRANT EXECUTE ON FUNCTION public.check_capacity(int, int) TO mura_app;
+REVOKE ALL ON public.audit_log FROM PUBLIC, mura_app;
 
 COMMIT;

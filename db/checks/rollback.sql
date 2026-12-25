@@ -24,7 +24,7 @@ $$;
 -- AFTER срабатывает после записи билета. Имя zz_ ставит тест после audit_tickets.
 CREATE FUNCTION pg_temp.fail_ticket_write() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-    IF current_setting('parter.test_failure', true) = TG_OP THEN
+    IF current_setting('mura.test_failure', true) = TG_OP THEN
         RAISE EXCEPTION 'Тестовый сбой при записи билета' USING ERRCODE = 'PT901';
     END IF;
     RETURN NULL;
@@ -68,7 +68,7 @@ BEGIN
     -- Если ожидаемой ошибки нет, RAISE EXCEPTION останавливает весь тест.
     before_state := pg_temp.snapshot_test(buyer,tid,eid,last_log);
     BEGIN
-        PERFORM set_config('parter.test_failure','INSERT',true);
+        PERFORM set_config('mura.test_failure','INSERT',true);
         PERFORM reserve_order(buyer,tid,2);
         RAISE EXCEPTION 'Бронь прошла без тестового сбоя';
     EXCEPTION WHEN SQLSTATE 'PT901' THEN NULL;
@@ -125,7 +125,7 @@ BEGIN
 
     before_state := pg_temp.snapshot_test(buyer,tid,eid,last_log);
     BEGIN
-        PERFORM set_config('parter.test_failure','UPDATE',true);
+        PERFORM set_config('mura.test_failure','UPDATE',true);
         PERFORM refund_order(buyer,oid);
         RAISE EXCEPTION 'Возврат прошёл без тестового сбоя';
     EXCEPTION WHEN SQLSTATE 'PT901' THEN NULL;

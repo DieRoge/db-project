@@ -1,4 +1,4 @@
--- db/seed/perf.sql. Только отдельная пустая база parter_perf после миграций 001–004.
+-- db/seed/perf.sql. Только отдельная пустая база mura_perf после миграций 001–004.
 -- Масштаб 1 = 10 000 мероприятий, 100 000 заказов, 200 000 билетов.
 BEGIN;
 SET LOCAL TIME ZONE 'Europe/Moscow';
@@ -6,8 +6,8 @@ SET LOCAL search_path = public, pg_catalog;
 
 DO $$
 BEGIN
-    IF current_database() <> 'parter_perf' THEN
-        RAISE EXCEPTION 'Подключитесь к parter_perf';
+    IF current_database() <> 'mura_perf' THEN
+        RAISE EXCEPTION 'Подключитесь к mura_perf';
     END IF;
     IF EXISTS (SELECT 1 FROM users) OR EXISTS (SELECT 1 FROM venues)
        OR EXISTS (SELECT 1 FROM tags) OR EXISTS (SELECT 1 FROM audit_log) THEN
