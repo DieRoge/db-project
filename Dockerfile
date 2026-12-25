@@ -5,6 +5,10 @@ COPY requirements*.txt ./
 RUN pip install --no-cache-dir -r requirements-dev.txt && useradd --create-home parter
 COPY auth-deps.txt ./
 RUN pip install --no-cache-dir -r auth-deps.txt
+COPY csv-deps.txt ./
+RUN pip install --no-cache-dir -r csv-deps.txt
+COPY scripts/*.py scripts/
+COPY samples/ samples/
 COPY app/ app/
 COPY tests/ tests/
 USER parter

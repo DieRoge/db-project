@@ -7,3 +7,14 @@
 !tests/**
 **/__pycache__/
 **/*.pyc
+!csv-deps.txt
+!scripts/
+scripts/*
+!scripts/__init__.py
+!scripts/import_venues.py
+!scripts/demo.py
+!samples/
+samples/*
+!samples/venues_valid.csv
+!samples/venues_invalid.csv
+!samples/venues_conflict.csv
