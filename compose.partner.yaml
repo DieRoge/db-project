@@ -1,0 +1,5 @@
+services:
+  setup:
+    volumes:
+      - ${CHECKS_DIR:-./checks}:/srv/checks:ro
+      - ${SEED_DIR:-./seed}:/srv/seed:ro
