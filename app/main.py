@@ -1,5 +1,5 @@
 from fastapi.responses import JSONResponse
-from app import auth, catalog, publication, orders, venue_import
+from app import auth, catalog, publication, orders, venue_import, reports
 from typing import Literal
 
 import psycopg
@@ -12,7 +12,7 @@ from app import database
 app = FastAPIOffline(
     title="Билетный сервис",
     description="Сервис подбора и бронирования билетов на мероприятия.",
-    version="0.7.0",
+    version="0.9.0",
 )
 
 
@@ -56,3 +56,4 @@ app.include_router(catalog.router)
 app.include_router(publication.router)
 app.include_router(orders.router)
 app.include_router(venue_import.router)
+app.include_router(reports.router)
