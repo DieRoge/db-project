@@ -53,5 +53,18 @@ services:
     depends_on:
       db:
         condition: service_healthy
+  demo:
+    profiles: ["demo"]
+    image: ${COMPOSE_PROJECT_NAME}-api:latest
+    pull_policy: never
+    command: ["python", "-m", "scripts.demo"]
+    environment:
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      API_URL: http://api:8000
+    volumes:
+      - ./samples:/srv/samples:ro
+    depends_on:
+      api:
+        condition: service_healthy
 volumes:
   pgdata:
