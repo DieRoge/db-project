@@ -47,6 +47,7 @@ services:
       DB_USER: parter_owner
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      TEST_APP_PASSWORD: ${DB_PASSWORD}
     volumes:
       - ./db/migration:/srv/db/migration:ro
     depends_on:

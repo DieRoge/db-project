@@ -1,3 +1,4 @@
+import os
 import re
 
 import psycopg
@@ -47,4 +48,4 @@ def test_app_role():
                    rolcreaterole, has_schema_privilege('public', 'CREATE')
             FROM pg_roles WHERE rolname = current_user
         """).fetchone()
-        assert row == ("parter", "parter_app", False, False, False, False)
+        assert row == (os.getenv("TEST_DB_NAME", "parter"), "parter_app", False, False, False, False)

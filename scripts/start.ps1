@@ -28,8 +28,5 @@ if ($LASTEXITCODE -ne 0) { docker compose logs --tail 35; throw 'Startup failed'
 docker compose ps
 docker compose run --rm --no-deps setup
 if ($LASTEXITCODE -ne 0) { throw 'Schema or demo profiles failed' }
-$env:DEMO_PASSWORD = $demoLine.Substring(14)
-docker compose exec -T -e DEMO_PASSWORD api python -m pytest -q -p no:cacheprovider
-$testResult = $LASTEXITCODE
-Remove-Item Env:DEMO_PASSWORD
-if ($testResult -ne 0) { throw 'Startup tests failed' }
+docker compose run --rm --no-deps setup python -m app.run_tests
+if ($LASTEXITCODE -ne 0) { throw 'Integration tests failed' }
