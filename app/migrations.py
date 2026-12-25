@@ -45,6 +45,12 @@ def install(db):
         if not scalar("SELECT to_regprocedure('public.api_publish_event_v1(integer,integer)')"):
             with db.transaction():
                 db.execute((ROOT / "api_publish_v1.sql").read_text(encoding="utf-8-sig"))
+        # Apply the views and the four SQL functions together. Leave the snapshot
+        # unchanged on restart so that refresh remains an explicit operation.
+        with db.transaction():
+            for name in ("views/analytics", "queries/05_availability", "queries/06_occupancy",
+                         "queries/07_daily_sales", "queries/08_event_ranking"):
+                db.execute((Path("sql") / (name + ".sql")).read_text(encoding="utf-8-sig"))
     finally:
         db.rollback()
         db.execute("SELECT pg_advisory_unlock(730056)")
